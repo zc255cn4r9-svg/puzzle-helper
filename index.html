@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puzzle Helper</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1220;color:#fff;font-family:Arial,sans-serif;padding:20px}
+h1{text-align:center;color:#ffd56b}
+.menu{display:grid;gap:15px;margin-top:25px}
+.card{padding:28px 20px;border:1px solid #34415d;border-radius:20px;text-align:left;font-size:20px;font-weight:bold;color:#ffdc78;background:linear-gradient(135deg,#35204e,#101725);cursor:pointer}
+.card:nth-child(2){background:linear-gradient(135deg,#503019,#101725)}
+.card:nth-child(3){background:linear-gradient(135deg,#15505c,#101725)}
+small{display:block;color:#c3c8d4;font-size:14px;margin-top:8px;font-weight:normal}
+button{background:#26344e;color:white;border:1px solid #465879;border-radius:10px;padding:12px;font-size:16px}
+#game{display:none}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:20px 0;background:#34415d;padding:4px;border-radius:10px;touch-action:manipulation}
+.cell{aspect-ratio:1;background:#1c263b;border-radius:3px}
+.cell.active{background:#25a5dd}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.back{margin-bottom:20px}
+</style>
+</head>
+<body>
+<h1>💎 Puzzle Helper</h1>
+<div id="menu" class="menu">
+<div class="card" onclick="openGame(1)">💎 Помощник самоцветов<small>Двигайте блоки, собирайте линии, взрывайте радугу</small></div>
+<div class="card" onclick="openGame(2)">🧩 Помощник Тетромино<small>Блочный пазл</small></div>
+<div class="card" onclick="openGame(3)">⚔️ Помощник 8⭐ героев<small>Расстановка самоцветов для бонусов</small></div>
+</div>
+<div id="game">
+<button class="back" onclick="home()">← Назад</button>
+<h2 id="heading"></h2>
+<div id="grid" class="grid"></div>
+<div class="actions">
+<button onclick="reset()">Сбросить всё</button>
+<button onclick="clearCells()">Очистить</button>
+</div>
+<p id="info">Нажимайте на клетки, чтобы менять их цвет.</p>
+</div>
+<script>
+const tg=window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+let mode=1;
+function openGame(n){
+mode=n;
+document.getElementById('menu').style.display='none';
+document.getElementById('game').style.display='block';
+document.getElementById('heading').textContent=['','💎 Самоцветы','🧩 Тетромино','⚔️ 8 героев'][n];
+let count=n===2?9:8;
+let grid=document.getElementById('grid');
+grid.style.gridTemplateColumns=`repeat(${count},1fr)`;
+grid.innerHTML='';
+for(let i=0;i<(n===2?81:80);i++){
+let c=document.createElement('div');
+c.className='cell';
+c.onclick=()=>c.classList.toggle('active');
+grid.appendChild(c);
+}
+}
+function home(){
+document.getElementById('menu').style.display='grid';
+document.getElementById('game').style.display='none';
+}
+function reset(){
+document.querySelectorAll('.cell').forEach(c=>c.classList.remove('active'));
+}
+function clearCells(){reset()}
+</script>
+</body>
+</html>
